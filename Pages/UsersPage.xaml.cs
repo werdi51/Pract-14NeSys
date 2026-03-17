@@ -85,6 +85,11 @@ namespace pract12True.Pages
                 return;
             }
 
+            if (_user.UserProfile.AvatarUrl==null)
+            {
+                _user.UserProfile.AvatarUrl = "C:\\Users\\anton\\Desktop\\pract12True\\Images\\noimage.png";
+            }
+
             if (isEdit)
                 service.Commit();
             else
@@ -109,6 +114,10 @@ namespace pract12True.Pages
             {
                 _user.UserProfile.AvatarUrl = dialog.FileName;
             }
+            //else
+            //{
+            //    _user.UserProfile.AvatarUrl = "C:\\Users\\anton\\Desktop\\pract12True\\Images\\noimage.png";
+            //}
         }
     }
 }

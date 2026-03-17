@@ -83,14 +83,11 @@ namespace pract12True.data
 
             return !query.Any();
         }
-        // Метод для загрузки данных в ValidationData
         public void LoadValidationData()
         {
-            // Очищаем старые данные
             ValidationData.AllLogins.Clear();
             ValidationData.AllEmails.Clear();
 
-            // Загружаем все логины и email из базы
             var allUsers = _db.userss.ToList();
                 
             foreach (var user in allUsers)

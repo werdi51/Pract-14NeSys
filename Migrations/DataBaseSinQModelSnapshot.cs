@@ -39,6 +39,48 @@ namespace pract12True.Migrations
                     b.ToTable("groups");
                 });
 
+            modelBuilder.Entity("pract12True.classes.InterestGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("interestgroups");
+                });
+
+            modelBuilder.Entity("pract12True.classes.UserInterestGroup", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InterestGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsModerator")
+                        .HasColumnType("bit");
+
+                    b.Property<DateOnly>("JoinedAt")
+                        .HasColumnType("date");
+
+                    b.HasKey("UserId", "InterestGroupId");
+
+                    b.HasIndex("InterestGroupId");
+
+                    b.ToTable("UserInterestGroups");
+                });
+
             modelBuilder.Entity("pract12True.classes.UserProfile", b =>
                 {
                     b.Property<int>("Id")
@@ -107,6 +149,25 @@ namespace pract12True.Migrations
                     b.ToTable("userss");
                 });
 
+            modelBuilder.Entity("pract12True.classes.UserInterestGroup", b =>
+                {
+                    b.HasOne("pract12True.classes.InterestGroup", "InterestGroup")
+                        .WithMany("UserInterestGroups")
+                        .HasForeignKey("InterestGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("pract12True.classes.Users", "Users")
+                        .WithMany("UserInterestGroups")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InterestGroup");
+
+                    b.Navigation("Users");
+                });
+
             modelBuilder.Entity("pract12True.classes.UserProfile", b =>
                 {
                     b.HasOne("pract12True.classes.Users", "User")
@@ -134,8 +195,15 @@ namespace pract12True.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("pract12True.classes.InterestGroup", b =>
+                {
+                    b.Navigation("UserInterestGroups");
+                });
+
             modelBuilder.Entity("pract12True.classes.Users", b =>
                 {
+                    b.Navigation("UserInterestGroups");
+
                     b.Navigation("UserProfile")
                         .IsRequired();
                 });

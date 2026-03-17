@@ -22,6 +22,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
 
@@ -33,7 +34,14 @@
             <Button Click="GroupFormGo">Перейти на форму групп</Button>
         </StackPanel>
 
-        <ListView Grid.Row="1" ItemsSource="{Binding service.User}" SelectedItem="{Binding user}">
+        <StackPanel Orientation="Horizontal" Grid.Row="1">
+            <Button Click="InteresListBtn">Просмотреть список интересов</Button>
+            <Button Click="AddOrRemakeInteresBtn">Добавить или изменить интерес</Button>
+            <Button Click="AddUserToInterestBtn">Добавить пользователя к интересу</Button>
+            <Button Click="CheckInterestsUserBtn">Просмотреть интересы пользователя</Button>
+        </StackPanel>
+
+        <ListView Grid.Row="2" ItemsSource="{Binding service.User}" SelectedItem="{Binding user}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>

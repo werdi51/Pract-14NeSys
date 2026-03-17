@@ -1,0 +1,80 @@
+﻿<Page x:Class="pract12True.Pages.InterestUsers"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:pract12True.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="InterestUsers"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style TargetType="Border" x:Key="UserCard">
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="BorderBrush" Value="LightGray"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Width" Value="350"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+            <Button Content="← Назад" Click="Back" Padding="10,5" Margin="5"/>
+            <TextBlock Text="{Binding CurrentInterest.Title, StringFormat='Подписчики: {0}'}" 
+                       FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ListView x:Name="SubscribersListView" 
+                      ItemsSource="{Binding Subscribers}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource UserCard}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Image Source="{Binding Users.UserProfile.AvatarUrl}" 
+                                           Width="60" Height="60" 
+                                           Margin="0,0,10,0"
+                                           Stretch="UniformToFill"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Users.Name}" 
+                                                   FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Users.Login}" 
+                                                   Foreground="Gray"/>
+                                        <TextBlock Text="{Binding Users.Email}" 
+                                                   Foreground="Gray"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding JoinedAt, StringFormat='Подписан: {0:dd.MM.yyyy}'}" 
+                                           Margin="0,5" Foreground="#555"/>
+
+                                <TextBlock Text="Администратор" 
+                                           Visibility="{Binding IsModerator, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                                <Button Content="Поменять роль" Click="Button_Click"/>
+                                
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ScrollViewer>
+    </Grid>
+</Page>

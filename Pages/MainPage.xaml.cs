@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using pract12True.Pages.Interests;
 
 namespace pract12True.Pages
 {
@@ -25,6 +26,9 @@ namespace pract12True.Pages
         public UserService service { get; set; }=new ();
 
         public Users? user { get; set; } = null;
+
+        public UserInterestGroupService interestService { get; set; } = new();
+
         public MainPage()
         {
             InitializeComponent();
@@ -70,6 +74,38 @@ namespace pract12True.Pages
         {
             NavigationService.Navigate(new GroupForm());
 
+        }
+
+        private void InteresListBtn(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new InterestsList(interestService));
+
+        }
+
+        private void AddOrRemakeInteresBtn(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AddOrEditInterest(null, interestService));
+
+        }
+
+        private void AddUserToInterestBtn(object sender, RoutedEventArgs e)
+        {
+            if (user == null)
+            {
+                MessageBox.Show("Выберите пользователя!");
+                return;
+            }
+            NavigationService.Navigate(new AddUserToInterest(user, interestService));
+        }
+
+        private void CheckInterestsUserBtn(object sender, RoutedEventArgs e)
+        {
+            if (user == null)
+            {
+                MessageBox.Show("Выберите пользователя!");
+                return;
+            }
+            NavigationService.Navigate(new UserInterestsList(user, interestService));
         }
     }
 }

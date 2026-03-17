@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("pract12True")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+658115071cba4ff870b7d3d43b8bb77349a7360a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e872a686e7e929891e8b46dba4270e827ce536d0")]
 [assembly: System.Reflection.AssemblyProductAttribute("pract12True")]
 [assembly: System.Reflection.AssemblyTitleAttribute("pract12True")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

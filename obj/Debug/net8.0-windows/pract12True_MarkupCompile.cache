@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\anton\Desktop\pract12True\App.xaml
-5-450064235
+10-1235878426
 
-261123005765
-228605176444
-MainWindow.xaml;Pages\GroupForm.xaml;Pages\GroupList.xaml;Pages\MainPage.xaml;Pages\UsersPage.xaml;
+42-2040943238
+228-2065519109
+MainWindow.xaml;Pages\AddOrEditInterest.xaml;Pages\AddUserToInterest.xaml;Pages\GroupForm.xaml;Pages\GroupList.xaml;Pages\InterestsList.xaml;Pages\InterestUsers.xaml;Pages\MainPage.xaml;Pages\UserInterestsList.xaml;Pages\UsersPage.xaml;
 
 False
 
