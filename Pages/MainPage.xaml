@@ -1,0 +1,60 @@
+﻿<Page x:Class="Pract12.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="MainPage">
+
+    <Page.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Button Click="go_form">Добавить</Button>
+            <Button Click="Edit">редактировать</Button>
+            <Button Click="remove">Удалить</Button>
+            <Button Click="GroupListGo">Перейти на форму списка групп</Button>
+            <Button Click="GroupFormGo">Перейти на форму групп</Button>
+        </StackPanel>
+        <ListView Grid.Row="1"
+                ItemsSource="{Binding service.Students}"
+                MouseDoubleClick="Edit"
+                SelectedItem="{Binding student}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{Binding LastName}"/>
+                            <TextBlock Text="{Binding FirstName}"/>
+                            <TextBlock Text="{Binding MiddleName}"/>
+                            <TextBlock Text="{Binding Birthday, StringFormat=
+{}{0:dd.MM.yyyy}}"/>
+                            <TextBlock>Паспорт</TextBlock>
+                            <TextBlock>
+                                <Run Text="Серия:"></Run>
+                                <Run Text="{Binding Passport.Series}"></Run>
+                                <Run Text="Номер:"></Run>
+                                <Run Text="{Binding Passport.Number}"></Run>
+                            </TextBlock>
+                            <TextBlock>
+                                <Run Text="Группа"/>
+                                <Run Text="{Binding Group.Title}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

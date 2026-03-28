@@ -1,0 +1,54 @@
+﻿<Page x:Class="Pract12.Pages.StudentFormPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      xmlns:services="clr-namespace:Pract12.data"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StudentFormPage">
+    <Page.Resources>
+        <services:GroupService x:Key="gService"></services:GroupService>
+    </Page.Resources>
+    <Grid>
+        <StackPanel>
+            <StackPanel>
+                <Label>Фамилия</Label>
+                <TextBox Text="{Binding LastName}"/>
+            </StackPanel>
+            <StackPanel>
+                <Label>Имя</Label>
+                <TextBox  Text="{Binding FirstName}"/>
+            </StackPanel>
+            <StackPanel>
+                <Label>Отчество</Label>
+                <TextBox  Text="{Binding MiddleName}"/>
+            </StackPanel>
+            <StackPanel>
+                <Label>Дата рождения</Label>
+                <DatePicker SelectedDate="{Binding Birthday}"/>
+            </StackPanel>
+            <StackPanel>
+                <Label>
+                    серия паспорта
+                </Label>
+                <TextBox Text="{Binding Passport.Series}"></TextBox>
+            </StackPanel>
+            <StackPanel>
+                <Label>
+                    номер паспорта
+                </Label>
+                <TextBox Text="{Binding Passport.Number}"></TextBox>
+            </StackPanel>
+            <StackPanel>
+                <Label>группа</Label>
+                <ComboBox ItemsSource="{Binding Source={StaticResource gService},Path=Groups}" DisplayMemberPath="Title" SelectedItem="{Binding Group}"/>
+            </StackPanel>
+            <StackPanel>
+                <Button  Click="save">Сохранить в БД</Button>
+                <Button Click="back">Назад</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
